@@ -1,0 +1,735 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-clipboard-list brand-icon"></i>
+          <i class="fa-solid fa-leaf leaf-accent"></i>
+        </div>
+        <h2 class="logo-title">Task<span style="color: #2e7d32;">Trail</span></h2>
+        <p class="logo-tagline">Stay organized. Stay productive. Stay ahead.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/schedule.html" class="nav-item">
+          <i class="fa-regular fa-calendar"></i>
+          <span>Schedule</span>
+        </a>
+        <a href="/task-tracker.html" class="nav-item">
+          <i class="fa-regular fa-clock"></i>
+          <span>Task Tracker</span>
+        </a>
+        <a href="/reviewers.html" class="nav-item">
+          <i class="fa-solid fa-copy"></i>
+          <span>Reviewers</span>
+        </a>
+        <a href="/freedom-wall.html" class="nav-item">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Freedom Wall</span>
+        </a>
+
+        <hr class="nav-divider">
+
+        <a href="/profile.html" class="nav-item">
+          <i class="fa-regular fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings.html" class="nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-footer-card">
+        <p>Stay organized</p>
+        <p>Stay productive</p>
+        <p class="card-line-green">Stay ahead</p>
+      </div>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+    
+    
+    <header class="dashboard-top-bar" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 24px;">
+      <div>
+        <h1 id="greetingHeading" style="font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Good Morning!</h1>
+        <p style="font-size: 13px; color: #64748b;">Stay organized and accomplish your goals today</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 18px; margin-left: auto;">
+        
+        <div style="position: relative; width: 280px;">
+          <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 12px; color: #94a3b8; font-size: 14px;"></i>
+          <input type="text" placeholder="Search tasks, reviewers..." style="width: 100%; padding: 9px 14px 9px 38px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 13px; outline: none; background: #ffffff;">
+        </div>
+
+        
+        <div class="notif-bell-wrapper" id="notifBellWrapper">
+          <div class="bell-btn" id="btnNotificationToggle">
+            <i class="fa-regular fa-bell"></i>
+            <span class="bell-badge-counter" id="notifBadge" style="display: none;">0</span>
+          </div>
+
+          <div class="topbar-floating-dropdown notif-menu-dropdown-card" id="notifDropdownPanel">
+            <div class="notif-panel-header">
+              <h4>Notifications</h4>
+              <span style="font-size: 11px; color: #16a34a; font-weight: 700; cursor: pointer;" id="btnClearNotifs">Mark all as read</span>
+            </div>
+            <div id="notifItemsList"></div>
+          </div>
+        </div>
+
+        
+        <div class="user-pill-container" id="userPillContainer">
+          <div class="user-pill-box" id="btnUserPillToggle">
+            <div class="user-pill-avatar-thumb" id="topUserAvatarThumb">
+              <i class="fa-solid fa-user" style="color: #64748b; font-size: 14px;"></i>
+            </div>
+            <span class="user-pill-name-text" id="topUserPillName">Student</span>
+            <i class="fa-solid fa-chevron-down user-pill-arrow-icon"></i>
+          </div>
+
+          <div class="topbar-floating-dropdown user-menu-dropdown-card" id="userProfileDropdownPanel">
+            <div class="user-menu-header-preview">
+              <div class="user-menu-avatar-large" id="dropdownAvatarLarge">
+                <i class="fa-solid fa-user" style="color: #94a3b8; font-size: 20px;"></i>
+              </div>
+              <div style="overflow: hidden;">
+                <div class="user-menu-name-heading" id="dropdownUserName">Student Name</div>
+                <div class="user-menu-id-sub" id="dropdownStudentId">Student ID: 00-0000-0000</div>
+              </div>
+            </div>
+
+            <a href="/profile.html" class="user-menu-action-item">
+              <i class="fa-regular fa-user"></i>
+              <span>My Profile</span>
+            </a>
+
+            <a href="/settings.html" class="user-menu-action-item">
+              <i class="fa-solid fa-gear"></i>
+              <span>Settings</span>
+            </a>
+
+            <button type="button" class="user-menu-action-item logout-btn-item" id="btnLogoutAction">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>Log out</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    
+    <section id="dashboardDynamicMount" style="width: 100%;"></section>
+
+  </main>
+
+  <script>
+    (function() {
+      
+      var currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!currentUser || !currentUser.isLoggedIn) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      var userKey = currentUser.studentId || 'default';
+      var SCHED_KEY = 'user_schedules_' + userKey;
+      var TASK_KEY = 'user_tasks_' + userKey;
+      var PREF_KEY = 'user_sched_pref_' + userKey;
+      var NOTIF_READ_KEY = 'user_notifs_read_' + userKey;
+
+      var rawName = currentUser.fullName || currentUser.name || 'Student';
+      var firstName = rawName.trim().split(' ')[0];
+      var studentId = currentUser.studentId || '00-0000-0000';
+      var avatar = currentUser.avatar || currentUser.profilePicture || '';
+
+      var hr = new Date().getHours();
+      var timeWord = 'Good Morning';
+      if (hr >= 12 && hr < 18) timeWord = 'Good Afternoon';
+      else if (hr >= 18 || hr < 5) timeWord = 'Good Evening';
+
+      document.getElementById('greetingHeading').textContent = timeWord + ', ' + firstName + '!';
+      document.getElementById('topUserPillName').textContent = rawName;
+      document.getElementById('dropdownUserName').textContent = rawName;
+      document.getElementById('dropdownStudentId').textContent = 'Student ID: ' + studentId;
+
+      if (avatar) {
+        document.getElementById('topUserAvatarThumb').innerHTML = '<img src="' + avatar + '">';
+        document.getElementById('dropdownAvatarLarge').innerHTML = '<img src="' + avatar + '">';
+      }
+
+      
+      var preferences = JSON.parse(localStorage.getItem(PREF_KEY) || '{"scheduleView":"calendar","startOfWeek":1}');
+      var userSchedules = JSON.parse(localStorage.getItem(SCHED_KEY) || '[]');
+      var userTasks = JSON.parse(localStorage.getItem(TASK_KEY) || '[]');
+      var mount = document.getElementById('dashboardDynamicMount');
+      var currentAnchorDate = new Date();
+
+      
+      function refreshNotifications() {
+        var notifListEl = document.getElementById('notifItemsList');
+        var notifBadge = document.getElementById('notifBadge');
+        var readIds = JSON.parse(localStorage.getItem(NOTIF_READ_KEY) || '[]');
+
+        var scheduleNotifs = userSchedules.map(function(s, idx) {
+          var id = s.id || ('sched_' + (s.subject || s.title || '') + '_' + (s.startTime || idx));
+          return {
+            id: id,
+            title: 'Upcoming Class: ' + (s.subject || s.title),
+            desc: (s.startTime || 'Upcoming') + ' • ' + (s.room ? 'Room: ' + s.room : 'Check schedule')
+          };
+        });
+
+        var unreadNotifs = scheduleNotifs.filter(function(item) {
+          return readIds.indexOf(item.id) === -1;
+        });
+
+        if (unreadNotifs.length > 0) {
+          notifBadge.textContent = unreadNotifs.length;
+          notifBadge.style.display = 'flex';
+          notifListEl.innerHTML = unreadNotifs.map(function(item) {
+            return `
+              <div class="notif-item-row-card">
+                <div class="notif-dot-badge"></div>
+                <div>
+                  <div style="font-size: 12.5px; font-weight: 700; color: #0f172a;">${item.title}</div>
+                  <div style="font-size: 11px; color: #64748b;">${item.desc}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          notifBadge.style.display = 'none';
+          notifListEl.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px; font-size:12px;">No new notifications.</div>';
+        }
+      }
+
+      document.getElementById('btnClearNotifs').onclick = function() {
+        var allIds = userSchedules.map(function(s, idx) {
+          return s.id || ('sched_' + (s.subject || s.title || '') + '_' + (s.startTime || idx));
+        });
+        localStorage.setItem(NOTIF_READ_KEY, JSON.stringify(allIds));
+        refreshNotifications();
+      };
+
+      
+      var notifWrapper = document.getElementById('notifBellWrapper');
+      var notifBtn = document.getElementById('btnNotificationToggle');
+      var notifPanel = document.getElementById('notifDropdownPanel');
+      var userPillContainer = document.getElementById('userPillContainer');
+      var userPillBtn = document.getElementById('btnUserPillToggle');
+      var userDropdownPanel = document.getElementById('userProfileDropdownPanel');
+
+      notifBtn.onclick = function(e) {
+        e.stopPropagation();
+        userDropdownPanel.classList.remove('show');
+        userPillContainer.classList.remove('active');
+        notifPanel.classList.toggle('show');
+      };
+
+      userPillBtn.onclick = function(e) {
+        e.stopPropagation();
+        notifPanel.classList.remove('show');
+        userPillContainer.classList.toggle('active');
+        userDropdownPanel.classList.toggle('show');
+      };
+
+      document.addEventListener('click', function(e) {
+        if (!notifWrapper.contains(e.target)) notifPanel.classList.remove('show');
+        if (!userPillContainer.contains(e.target)) {
+          userPillContainer.classList.remove('active');
+          userDropdownPanel.classList.remove('show');
+        }
+        var mPicker = document.getElementById('monthPickerDropdown');
+        if (mPicker && !e.target.closest('#monthPickerWrapper')) {
+          mPicker.classList.remove('show');
+        }
+      });
+
+      document.getElementById('btnLogoutAction').onclick = function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = '/login.html';
+      };
+
+      function renderDashboard() {
+        var viewMode = preferences.scheduleView || 'default';
+        if (viewMode === 'summary') renderSummaryView();
+        else if (viewMode === 'calendar') renderCalendarView();
+        else renderDefaultView();
+      }
+
+      
+      function renderDefaultView() {
+        var pendingTasks = userTasks.filter(function(t) { return !t.completed; });
+        var taskDueCount = pendingTasks.length;
+        var todayClassesCount = userSchedules.length;
+
+        var html = `
+          <div style="display: flex; gap: 20px; margin-bottom: 24px; width: 100%;">
+            <div class="settings-main-card" style="flex: 1; margin: 0; padding: 20px; display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: #e8f5e9; color: #2e7d32; display: flex; align-items: center; justify-content: center; font-size: 22px;">
+                  <i class="fa-regular fa-calendar-check"></i>
+                </div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 700; color: #64748b;">Task Due</div>
+                  <div style="font-size: 26px; font-weight: 800; color: #2e7d32; line-height: 1.1;">${taskDueCount}</div>
+                  <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">${taskDueCount > 0 ? taskDueCount + ' due today' : 'No tasks due'}</div>
+                </div>
+              </div>
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+            </div>
+
+            <div class="settings-main-card" style="flex: 1; margin: 0; padding: 20px; display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: #e8f5e9; color: #2e7d32; display: flex; align-items: center; justify-content: center; font-size: 22px;">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 700; color: #64748b;">Today's Classes</div>
+                  <div style="font-size: 26px; font-weight: 800; color: #2e7d32; line-height: 1.1;">${todayClassesCount}</div>
+                  <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">${todayClassesCount > 0 ? 'Next class soon' : 'No classes today'}</div>
+                </div>
+              </div>
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%;">
+            <div class="settings-main-card" style="margin: 0; padding: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-regular fa-calendar"></i> Today's Schedule
+                </h3>
+                <button type="button" class="btn-pill-back" onclick="window.location.href='/schedule.html'" style="padding: 5px 12px; font-size: 12px;">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit Schedule
+                </button>
+              </div>
+
+              <div>
+                ${userSchedules.length === 0 ? '<div style="text-align:center; color:#94a3b8; padding:30px 0; font-size:13px;">No classes scheduled yet.</div>' : userSchedules.map(function(s) {
+                  var dotCol = s.colorDot || '#16a34a';
+                  return `
+                    <div style="display: flex; align-items: center; padding: 12px 14px; border: 1px solid #f1f5f9; border-radius: 8px; margin-bottom: 10px;">
+                      <div style="width: 85px; font-size: 13px; font-weight: 800; color: ${dotCol};">${s.startTime || s.time || 'Time TBA'}</div>
+                      <div>
+                        <div style="font-size: 14px; font-weight: 700; color: #0f172a;">${s.subject || s.title || 'Subject'}</div>
+                        <div style="font-size: 12px; color: #94a3b8;">${s.room || 'Room TBA'}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="settings-main-card" style="margin: 0; padding: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-regular fa-square-check"></i> Today's Tasks
+                </h3>
+                <button type="button" class="btn-pill-back" onclick="window.location.href='/task-tracker.html'" style="padding: 5px 12px; font-size: 12px;">
+                  + Add Tasks
+                </button>
+              </div>
+
+              <div>
+                ${userTasks.length === 0 ? '<div style="text-align:center; color:#94a3b8; padding:30px 0; font-size:13px;">No tasks added yet.</div>' : userTasks.slice(0, 4).map(function(t) {
+                  return `
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f8fafc;">
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid ${t.completed ? 'fa-circle-check' : 'fa-circle'}" style="color: ${t.completed ? '#16a34a' : '#cbd5e1'}; font-size: 18px;"></i>
+                        <span style="font-size: 13px; font-weight: 600; color: #1e293b; ${t.completed ? 'text-decoration: line-through; color: #94a3b8;' : ''}">${t.title || 'Task item'}</span>
+                      </div>
+                      <span style="font-size: 12px; font-weight: 700; color: ${t.dueDateLabel === 'Due Today' ? '#16a34a' : (t.dueDateLabel === 'Due Tomorrow' ? '#ef4444' : '#94a3b8')};">
+                        ${t.dueDateLabel || 'Due Soon'}
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="text-align: center; margin-top: 14px;">
+                <a href="/task-tracker.html" style="font-size: 12px; font-weight: 700; color: #2e7d32; text-decoration: none;">View All Tasks</a>
+              </div>
+            </div>
+
+          </div>
+        `;
+
+        mount.innerHTML = html;
+      }
+
+      
+      function renderSummaryView() {
+        var html = `
+          <div class="settings-main-card" style="width: 100%;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+              <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-regular fa-calendar"></i> Today's Schedule
+              </h3>
+              <button type="button" class="btn-pill-back" onclick="window.location.href='/schedule.html'">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Schedule
+              </button>
+            </div>
+            <div>
+              ${userSchedules.length === 0 ? '<div style="text-align:center; color:#94a3b8; padding:30px;">No schedules added yet.</div>' : userSchedules.map(function(s) {
+                var dotCol = s.colorDot || '#93c5fd';
+                var pillBg = s.colorBg || '#dbeafe';
+                var pillTxt = s.colorText || '#1e40af';
+                return `
+                  <div class="summary-sched-card" style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                      <div style="width: 12px; height: 12px; border-radius: 50%; background-color: ${dotCol};"></div>
+                      <div>
+                        <div class="summary-details-title">${s.subject || s.title}</div>
+                        <div class="summary-details-sub">${s.room || 'Room TBA'} • ${s.day || 'Daily'}</div>
+                      </div>
+                    </div>
+                    <div style="padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 800; background: ${pillBg}; color: ${pillTxt};">
+                      ${s.startTime || 'Time TBA'}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        mount.innerHTML = html;
+      }
+
+      
+      function parseTimeToMinutes(timeStr) {
+        if (!timeStr) return -1;
+        var clean = timeStr.trim().toUpperCase();
+        var match = clean.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/);
+        if (!match) return -1;
+        var hr = parseInt(match[1], 10);
+        var min = match[2] ? parseInt(match[2], 10) : 0;
+        var period = match[3];
+
+        if (period === 'PM' && hr < 12) hr += 12;
+        if (period === 'AM' && hr === 12) hr = 0;
+        return (hr * 60) + min;
+      }
+
+      
+      function formatMinutesToLabel(totalMin) {
+        var hr = Math.floor(totalMin / 60);
+        var min = totalMin % 60;
+        var period = hr >= 12 ? 'PM' : 'AM';
+        var displayHr = hr % 12;
+        if (displayHr === 0) displayHr = 12;
+        var displayMin = min < 10 ? '0' + min : min;
+        return displayHr + ':' + displayMin + ' ' + period;
+      }
+
+      
+      function renderCalendarView() {
+        var startDayIndex = typeof preferences.startOfWeek !== 'undefined' ? preferences.startOfWeek : 1;
+        var dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+        var weekDaysSorted = [];
+        for (var i = 0; i < 7; i++) {
+          weekDaysSorted.push({
+            name: dayNames[(startDayIndex + i) % 7],
+            dayNum: (startDayIndex + i) % 7
+          });
+        }
+
+        var currentDayOfAnchor = currentAnchorDate.getDay();
+        var distanceToStart = (currentDayOfAnchor - startDayIndex + 7) % 7;
+        var startOfWeekDate = new Date(currentAnchorDate);
+        startOfWeekDate.setDate(currentAnchorDate.getDate() - distanceToStart);
+
+        var weekDates = [];
+        for (var d = 0; d < 7; d++) {
+          var iterDate = new Date(startOfWeekDate);
+          iterDate.setDate(startOfWeekDate.getDate() + d);
+          weekDates.push(iterDate);
+        }
+
+        var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        var monthYearTxt = monthNames[currentAnchorDate.getMonth()] + ' ' + currentAnchorDate.getFullYear();
+
+        
+        var timeSet = new Set();
+        for (var h = 7; h <= 22; h++) {
+          timeSet.add(h * 60);
+        }
+
+        
+        userSchedules.forEach(function(s) {
+          if (s.startTime) {
+            var startM = parseTimeToMinutes(s.startTime);
+            if (startM >= 420 && startM <= 1320) {
+              timeSet.add(startM);
+            }
+          }
+          if (s.endTime) {
+            var endM = parseTimeToMinutes(s.endTime);
+            if (endM >= 420 && endM <= 1320) {
+              timeSet.add(endM);
+            }
+          }
+        });
+
+        var dynamicTimeSlots = Array.from(timeSet).sort(function(a, b) {
+          return a - b;
+        }).map(function(totalMin) {
+          return {
+            totalMin: totalMin,
+            label: formatMinutesToLabel(totalMin)
+          };
+        });
+
+        var skipCells = {};
+
+        var rowsHtml = dynamicTimeSlots.map(function(timeObj, rIdx) {
+          var cellsHtml = weekDaysSorted.map(function(dayObj, cIdx) {
+            var cellKey = rIdx + '_' + cIdx;
+            if (skipCells[cellKey]) return '';
+
+            var targetDayStr = dayObj.name;
+
+            
+            var matchedSched = userSchedules.find(function(s) {
+              if (!s.day || !s.startTime) return false;
+              var schedDay = s.day.trim().toUpperCase();
+              var dayMatch = (schedDay.indexOf(targetDayStr) === 0 || schedDay.indexOf(targetDayStr) !== -1);
+              var startM = parseTimeToMinutes(s.startTime);
+              return dayMatch && (startM === timeObj.totalMin);
+            });
+
+            if (matchedSched) {
+              var endM = parseTimeToMinutes(matchedSched.endTime);
+
+              
+              var spanCount = 0;
+              for (var nextIdx = rIdx; nextIdx < dynamicTimeSlots.length; nextIdx++) {
+                if (dynamicTimeSlots[nextIdx].totalMin <= endM) {
+                  spanCount++;
+                  if (dynamicTimeSlots[nextIdx].totalMin === endM) {
+                    break;
+                  }
+                } else {
+                  break;
+                }
+              }
+
+              spanCount = Math.max(spanCount, 1);
+
+              for (var k = 1; k < spanCount; k++) {
+                skipCells[(rIdx + k) + '_' + cIdx] = true;
+              }
+
+              var bg = matchedSched.colorBg || '#f3e8ff';
+              var txtColor = matchedSched.colorText || '#6b21a8';
+              var titleTxt = matchedSched.subject || matchedSched.title || 'Class';
+              var roomTxt = matchedSched.room ? matchedSched.room : '';
+
+              var spanClass = 'span-' + Math.min(spanCount, 5);
+
+              return `
+                <td rowspan="${spanCount}">
+                  <div class="cal-event-block ${spanClass}" style="background-color: ${bg}; color: ${txtColor}; height: 100%;">
+                    <div class="cal-event-title">${titleTxt}</div>
+                    ${roomTxt ? `<div class="cal-event-room">${roomTxt}</div>` : ''}
+                  </div>
+                </td>
+              `;
+            } else {
+              return `<td></td>`;
+            }
+          }).join('');
+
+          return `
+            <tr>
+              <td class="time-col-header">${timeObj.label}</td>
+              ${cellsHtml}
+            </tr>
+          `;
+        }).join('');
+
+        var html = `
+          <div class="calendar-container-card" style="width: 100%;">
+            <div class="cal-nav-bar">
+              <div class="cal-nav-left">
+                <button class="cal-btn" id="btnCalPrev">&lt; Previous</button>
+                <button class="cal-btn cal-btn-today" id="btnCalToday">Today</button>
+                <button class="cal-btn" id="btnCalNext">Next &gt;</button>
+              </div>
+
+              
+              <div class="month-picker-wrapper" id="monthPickerWrapper">
+                <div class="cal-current-month-txt" id="btnMonthPickerToggle">
+                  <span>${monthYearTxt}</span>
+                  <i class="fa-solid fa-chevron-down" style="font-size: 13px;"></i>
+                </div>
+
+                <div class="month-picker-dropdown" id="monthPickerDropdown">
+                  <div class="mini-cal-header">
+                    <button type="button" id="btnMiniPrev">&lt;</button>
+                    <span id="miniCalTitleTxt">${monthYearTxt}</span>
+                    <button type="button" id="btnMiniNext">&gt;</button>
+                  </div>
+                  <div class="mini-cal-grid" id="miniCalDaysContainer"></div>
+                </div>
+              </div>
+
+              <button class="btn-pill-back" onclick="window.location.href='/schedule.html'">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Schedule
+              </button>
+            </div>
+
+            <table class="cal-grid-table">
+              <thead>
+                <tr>
+                  <th class="time-col-header" style="vertical-align: middle; padding-bottom: 12px; font-size: 11px; font-weight: 800; color: #475569; letter-spacing: 0.5px;">TIME</th>
+                  ${weekDaysSorted.map(function(item, idx) {
+                    var isToday = (weekDates[idx].toDateString() === (new Date()).toDateString());
+                    return `
+                      <th>
+                        <div>${item.name}</div>
+                        <div class="cal-day-bubble ${isToday ? 'today-bubble' : ''}">${weekDates[idx].getDate()}</div>
+                      </th>
+                    `;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        mount.innerHTML = html;
+
+        
+        document.getElementById('btnCalPrev').onclick = function() {
+          currentAnchorDate.setDate(currentAnchorDate.getDate() - 7);
+          renderCalendarView();
+        };
+        document.getElementById('btnCalNext').onclick = function() {
+          currentAnchorDate.setDate(currentAnchorDate.getDate() + 7);
+          renderCalendarView();
+        };
+        document.getElementById('btnCalToday').onclick = function() {
+          currentAnchorDate = new Date();
+          renderCalendarView();
+        };
+
+        
+        var mpToggle = document.getElementById('btnMonthPickerToggle');
+        var mpDropdown = document.getElementById('monthPickerDropdown');
+
+        mpToggle.onclick = function(e) {
+          e.stopPropagation();
+          mpDropdown.classList.toggle('show');
+          if (mpDropdown.classList.contains('show')) {
+            renderMiniCalendarGrid();
+          }
+        };
+
+        function renderMiniCalendarGrid() {
+          var y = currentAnchorDate.getFullYear();
+          var m = currentAnchorDate.getMonth();
+          document.getElementById('miniCalTitleTxt').textContent = monthNames[m] + ' ' + y;
+
+          var firstDayIndex = new Date(y, m, 1).getDay();
+          var daysInMonth = new Date(y, m + 1, 0).getDate();
+
+          var miniContainer = document.getElementById('miniCalDaysContainer');
+          var dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+          var miniHtml = dayLetters.map(function(l) {
+            return `<div class="mini-day-head">${l}</div>`;
+          }).join('');
+
+          for (var b = 0; b < firstDayIndex; b++) {
+            miniHtml += `<div></div>`;
+          }
+
+          var anchorY = currentAnchorDate.getFullYear();
+          var anchorM = currentAnchorDate.getMonth();
+          var anchorD = currentAnchorDate.getDate();
+
+          for (var dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+            var isCurrentSelected = (anchorY === y && anchorM === m && anchorD === dayNum);
+            miniHtml += `
+              <div class="mini-cal-cell ${isCurrentSelected ? 'active-date' : ''}" onclick="window.selectMiniCalDate(${y}, ${m}, ${dayNum}, event)">
+                ${dayNum}
+              </div>
+            `;
+          }
+
+          miniContainer.innerHTML = miniHtml;
+        }
+
+        
+        document.getElementById('btnMiniPrev').onclick = function(e) {
+          e.stopPropagation();
+          currentAnchorDate.setMonth(currentAnchorDate.getMonth() - 1);
+          renderMiniCalendarGrid();
+          renderCalendarViewPartialTable();
+        };
+
+        
+        document.getElementById('btnMiniNext').onclick = function(e) {
+          e.stopPropagation();
+          currentAnchorDate.setMonth(currentAnchorDate.getMonth() + 1);
+          renderMiniCalendarGrid();
+          renderCalendarViewPartialTable();
+        };
+
+        
+        window.selectMiniCalDate = function(year, month, date, evt) {
+          if (evt) evt.stopPropagation();
+          currentAnchorDate = new Date(year, month, date);
+          mpDropdown.classList.remove('show');
+          renderCalendarView();
+        };
+
+        function renderCalendarViewPartialTable() {
+          var y = currentAnchorDate.getFullYear();
+          var m = currentAnchorDate.getMonth();
+          document.querySelector('#btnMonthPickerToggle span').textContent = monthNames[m] + ' ' + y;
+        }
+      }
+
+      
+      refreshNotifications();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>

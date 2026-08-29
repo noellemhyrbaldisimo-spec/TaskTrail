@@ -1,0 +1,595 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - Settings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-clipboard-list brand-icon"></i>
+          <i class="fa-solid fa-leaf leaf-accent"></i>
+        </div>
+        <h2 class="logo-title">Task<span style="color: #2e7d32;">Trail</span></h2>
+        <p class="logo-tagline">Stay organized. Stay productive. Stay ahead.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/schedule.html" class="nav-item">
+          <i class="fa-regular fa-calendar"></i>
+          <span>Schedule</span>
+        </a>
+        <a href="/task-tracker.html" class="nav-item">
+          <i class="fa-regular fa-clock"></i>
+          <span>Task Tracker</span>
+        </a>
+        <a href="/reviewers.html" class="nav-item">
+          <i class="fa-solid fa-copy"></i>
+          <span>Reviewers</span>
+        </a>
+        <a href="/freedom-wall.html" class="nav-item">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Freedom Wall</span>
+        </a>
+
+        <hr class="nav-divider">
+
+        <a href="/profile.html" class="nav-item">
+          <i class="fa-regular fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings.html" class="nav-item active">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-footer-card">
+        <p>Stay organized</p>
+        <p>Stay productive</p>
+        <p class="card-line-green">Stay ahead</p>
+      </div>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+
+    
+    <section id="view-settings-menu" class="settings-view-section active">
+      <header class="profile-header-view">
+        <h1 class="profile-main-title">Settings</h1>
+        <p class="profile-main-subtitle">Manage your class, tasks, and system preferences.</p>
+      </header>
+
+      <div style="width: 100%; margin-top: 20px;">
+        
+        
+        <div class="settings-main-card settings-nav-trigger" id="cardGoToSchedulePref">
+          <div class="pref-left">
+            <div class="pref-icon-box">
+              <i class="fa-regular fa-calendar"></i>
+            </div>
+            <div>
+              <h4 class="pref-title">Schedule Preferences</h4>
+              <p class="pref-desc">Manage your class view and reminder settings.</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: #94a3b8;"></i>
+        </div>
+
+        
+        <div class="settings-main-card settings-nav-trigger" id="cardGoToTaskPref">
+          <div class="pref-left">
+            <div class="pref-icon-box">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+            <div>
+              <h4 class="pref-title">Task Preferences</h4>
+              <p class="pref-desc">Manage how your tasks are organized and displayed.</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: #94a3b8;"></i>
+        </div>
+
+        
+        <div class="settings-main-card settings-nav-trigger" id="cardGoToNotifPref">
+          <div class="pref-left">
+            <div class="pref-icon-box">
+              <i class="fa-regular fa-bell"></i>
+            </div>
+            <div>
+              <h4 class="pref-title">Notifications Preferences</h4>
+              <p class="pref-desc">Choose which notifications you want to receive.</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: #94a3b8;"></i>
+        </div>
+
+      </div>
+    </section>
+
+    
+    <section id="view-schedule-pref" class="settings-view-section">
+      <div class="subpage-header-row">
+        <div>
+          <h1 class="profile-main-title">Schedule Preferences</h1>
+          <p class="profile-main-subtitle">Manage your class and schedule settings.</p>
+        </div>
+        <button type="button" class="btn-pill-back" id="btnBackFromSchedule">
+          <i class="fa-solid fa-chevron-left"></i> Back to Settings
+        </button>
+      </div>
+
+      <div class="pref-page-container">
+        <div class="pref-section-title">Dashboard View</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-calendar"></i></div>
+              <div>
+                <div class="pref-label-title">Schedule View</div>
+                <p class="pref-label-subtitle">Choose how you want your schedule to appear.</p>
+              </div>
+            </div>
+            <select id="prefScheduleView" class="pref-dropdown-select">
+              <option value="default" selected>Default</option>
+              <option value="summary">Summary View</option>
+              <option value="calendar">Calendar View</option>
+            </select>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-calendar-days"></i></div>
+              <div>
+                <div class="pref-label-title">Start of the week</div>
+                <p class="pref-label-subtitle">Select which day your week starts</p>
+              </div>
+            </div>
+            <select id="prefStartOfWeek" class="pref-dropdown-select">
+              <option value="0">Sunday</option>
+              <option value="1" selected>Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pref-section-title">Class</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-bell"></i></div>
+              <div>
+                <div class="pref-label-title">Class Reminder</div>
+                <p class="pref-label-subtitle">Get reminded before your scheduled classes.</p>
+              </div>
+            </div>
+            <select id="prefReminder" class="pref-dropdown-select">
+              <option value="10">10 minutes before</option>
+              <option value="15" selected>15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-bottom-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>These preferences will be applied to your schedule and calendar.</span>
+      </div>
+    </section>
+
+    
+    <section id="view-task-pref" class="settings-view-section">
+      <div class="subpage-header-row">
+        <div>
+          <h1 class="profile-main-title">Task Preferences</h1>
+          <p class="profile-main-subtitle">Manage how your tasks are organized and displayed.</p>
+        </div>
+        <button type="button" class="btn-pill-back" id="btnBackFromTask">
+          <i class="fa-solid fa-chevron-left"></i> Back to Settings
+        </button>
+      </div>
+
+      <div class="pref-page-container">
+        
+        
+        <div class="pref-section-title">Default View</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-solid fa-list-ul"></i></div>
+              <div>
+                <div class="pref-label-title">Default Task View</div>
+                <p class="pref-label-subtitle">Choose how tasks are shown by default.</p>
+              </div>
+            </div>
+            <select id="prefDefaultTaskView" class="pref-dropdown-select">
+              <option value="list" selected>List View</option>
+              <option value="board">Board View</option>
+              <option value="calendar">Calendar View</option>
+            </select>
+          </div>
+        </div>
+
+        
+        <div class="pref-section-title">Task Display</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-circle-check"></i></div>
+              <div>
+                <div class="pref-label-title">Show Completed Tasks</div>
+                <p class="pref-label-subtitle">Display completed tasks in your task list.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefShowCompleted" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <div class="pref-label-title">Group Task by</div>
+                <p class="pref-label-subtitle">Group and organize tasks by category.</p>
+              </div>
+            </div>
+            <select id="prefGroupTaskBy" class="pref-dropdown-select">
+              <option value="priority" selected>Priority</option>
+              <option value="dueDate">Due Date</option>
+              <option value="subject">Subject</option>
+            </select>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-solid fa-arrow-down-up-across-line"></i></div>
+              <div>
+                <div class="pref-label-title">Sort Tasks by</div>
+                <p class="pref-label-subtitle">Choose the default sorting option.</p>
+              </div>
+            </div>
+            <select id="prefSortTasksBy" class="pref-dropdown-select">
+              <option value="dueEarliest" selected>Due Date (Earliest)</option>
+              <option value="dueLatest">Due Date (Latest)</option>
+              <option value="priorityHigh">Priority</option>
+            </select>
+          </div>
+        </div>
+
+        
+        <div class="pref-section-title">Reminder</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-clock"></i></div>
+              <div>
+                <div class="pref-label-title">Default Reminder Time</div>
+                <p class="pref-label-subtitle">Set default time for task reminders.</p>
+              </div>
+            </div>
+            <select id="prefDefaultTaskReminder" class="pref-dropdown-select">
+              <option value="15">15 minutes before</option>
+              <option value="30" selected>30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-solid fa-rotate-left"></i></div>
+              <div>
+                <div class="pref-label-title">Overdue Reminders</div>
+                <p class="pref-label-subtitle">Receive reminders for overdue tasks.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefOverdueReminder">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pref-bottom-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>These preferences will be applied to all your tasks.</span>
+      </div>
+    </section>
+
+    
+    <section id="view-notif-pref" class="settings-view-section">
+      <div class="subpage-header-row">
+        <div>
+          <h1 class="profile-main-title">Notifications Preferences</h1>
+          <p class="profile-main-subtitle">Choose which notifications you want to receive.</p>
+        </div>
+        <button type="button" class="btn-pill-back" id="btnBackFromNotif">
+          <i class="fa-solid fa-chevron-left"></i> Back to Settings
+        </button>
+      </div>
+
+      <div class="pref-page-container">
+        
+        
+        <div class="pref-section-title">Tasks</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-bell"></i></div>
+              <div>
+                <div class="pref-label-title">Task Reminders</div>
+                <p class="pref-label-subtitle">Get notified for upcoming and overdue tasks.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifTaskReminders" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-pen-to-square"></i></div>
+              <div>
+                <div class="pref-label-title">Task Updates</div>
+                <p class="pref-label-subtitle">Receive updates when a task is edited or completed.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifTaskUpdates" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="pref-section-title">Schedule</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-bell"></i></div>
+              <div>
+                <div class="pref-label-title">Class Reminders</div>
+                <p class="pref-label-subtitle">Get notified before your scheduled classes.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifClassReminders" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-calendar-check"></i></div>
+              <div>
+                <div class="pref-label-title">Schedule Updates</div>
+                <p class="pref-label-subtitle">Receive updates when there are changes in your schedule.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifSchedUpdates" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="pref-section-title">Reviewer</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-bookmark"></i></div>
+              <div>
+                <div class="pref-label-title">Reviewer Updates</div>
+                <p class="pref-label-subtitle">Get notified about your submitted reviewers.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifReviewerUpdates" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-square-plus"></i></div>
+              <div>
+                <div class="pref-label-title">New Reviewer Shared</div>
+                <p class="pref-label-subtitle">Receive notifications for new reviewers shared.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifReviewerShared" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="pref-section-title">Freedom Wall</div>
+        <div class="pref-group-box">
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-comment-dots"></i></div>
+              <div>
+                <div class="pref-label-title">Post Interactions</div>
+                <p class="pref-label-subtitle">Get notified for likes,comments,and shares on your posts.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifPostInteractions" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row-item">
+            <div class="pref-item-left">
+              <div class="pref-icon-pill"><i class="fa-regular fa-newspaper"></i></div>
+              <div>
+                <div class="pref-label-title">New Posts</div>
+                <p class="pref-label-subtitle">Be notified about new posts on Freedom Wall.</p>
+              </div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="prefNotifNewPosts" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function() {
+      var currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!currentUser || !currentUser.isLoggedIn) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      var userKey = currentUser.studentId || 'default';
+      var PREF_KEY = 'user_sched_pref_' + userKey;
+
+      var vMenu = document.getElementById('view-settings-menu');
+      var vSched = document.getElementById('view-schedule-pref');
+      var vTask = document.getElementById('view-task-pref');
+      var vNotif = document.getElementById('view-notif-pref');
+
+      function switchSection(viewTarget) {
+        vMenu.classList.remove('active');
+        vSched.classList.remove('active');
+        vTask.classList.remove('active');
+        vNotif.classList.remove('active');
+
+        if (viewTarget === 'schedule') vSched.classList.add('active');
+        else if (viewTarget === 'task') vTask.classList.add('active');
+        else if (viewTarget === 'notif') vNotif.classList.add('active');
+        else vMenu.classList.add('active');
+
+        loadPreferences();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('cardGoToSchedulePref').onclick = function() { switchSection('schedule'); };
+      document.getElementById('cardGoToTaskPref').onclick = function() { switchSection('task'); };
+      document.getElementById('cardGoToNotifPref').onclick = function() { switchSection('notif'); };
+
+      document.getElementById('btnBackFromSchedule').onclick = function() { switchSection('menu'); };
+      document.getElementById('btnBackFromTask').onclick = function() { switchSection('menu'); };
+      document.getElementById('btnBackFromNotif').onclick = function() { switchSection('menu'); };
+
+      var selSchedView = document.getElementById('prefScheduleView');
+      var selStartOfWeek = document.getElementById('prefStartOfWeek');
+      var selReminder = document.getElementById('prefReminder');
+
+      var selTaskView = document.getElementById('prefDefaultTaskView');
+      var chkShowCompleted = document.getElementById('prefShowCompleted');
+      var selGroupTask = document.getElementById('prefGroupTaskBy');
+      var selSortTask = document.getElementById('prefSortTasksBy');
+      var selTaskReminder = document.getElementById('prefDefaultTaskReminder');
+      var chkOverdueReminder = document.getElementById('prefOverdueReminder');
+
+      var chkTaskRem = document.getElementById('prefNotifTaskReminders');
+      var chkTaskUpd = document.getElementById('prefNotifTaskUpdates');
+      var chkClassRem = document.getElementById('prefNotifClassReminders');
+      var chkSchedUpd = document.getElementById('prefNotifSchedUpdates');
+      var chkRevUpd = document.getElementById('prefNotifReviewerUpdates');
+      var chkRevShared = document.getElementById('prefNotifReviewerShared');
+      var chkPostInter = document.getElementById('prefNotifPostInteractions');
+      var chkNewPosts = document.getElementById('prefNotifNewPosts');
+
+      function loadPreferences() {
+        var pref = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+        
+        if (pref.scheduleView) selSchedView.value = pref.scheduleView;
+        if (typeof pref.startOfWeek !== 'undefined') selStartOfWeek.value = pref.startOfWeek;
+        if (pref.reminder) selReminder.value = pref.reminder;
+
+        if (pref.defaultTaskView) selTaskView.value = pref.defaultTaskView;
+        if (typeof pref.showCompleted !== 'undefined') chkShowCompleted.checked = pref.showCompleted;
+        if (pref.groupTaskBy) selGroupTask.value = pref.groupTaskBy;
+        if (pref.sortTasksBy) selSortTask.value = pref.sortTasksBy;
+        if (pref.defaultTaskReminder) selTaskReminder.value = pref.defaultTaskReminder;
+        if (typeof pref.overdueReminder !== 'undefined') chkOverdueReminder.checked = pref.overdueReminder;
+
+        if (typeof pref.notifTaskReminders !== 'undefined') chkTaskRem.checked = pref.notifTaskReminders;
+        if (typeof pref.notifTaskUpdates !== 'undefined') chkTaskUpd.checked = pref.notifTaskUpdates;
+        if (typeof pref.notifClassReminders !== 'undefined') chkClassRem.checked = pref.notifClassReminders;
+        if (typeof pref.notifSchedUpdates !== 'undefined') chkSchedUpd.checked = pref.notifSchedUpdates;
+        if (typeof pref.notifReviewerUpdates !== 'undefined') chkRevUpd.checked = pref.notifReviewerUpdates;
+        if (typeof pref.notifReviewerShared !== 'undefined') chkRevShared.checked = pref.notifReviewerShared;
+        if (typeof pref.notifPostInteractions !== 'undefined') chkPostInter.checked = pref.notifPostInteractions;
+        if (typeof pref.notifNewPosts !== 'undefined') chkNewPosts.checked = pref.notifNewPosts;
+      }
+
+      function savePreferences() {
+        var pref = {
+          scheduleView: selSchedView.value,
+          startOfWeek: parseInt(selStartOfWeek.value, 10),
+          reminder: selReminder.value,
+          defaultTaskView: selTaskView.value,
+          showCompleted: chkShowCompleted.checked,
+          groupTaskBy: selGroupTask.value,
+          sortTasksBy: selSortTask.value,
+          defaultTaskReminder: selTaskReminder.value,
+          overdueReminder: chkOverdueReminder.checked,
+          notifTaskReminders: chkTaskRem.checked,
+          notifTaskUpdates: chkTaskUpd.checked,
+          notifClassReminders: chkClassRem.checked,
+          notifSchedUpdates: chkSchedUpd.checked,
+          notifReviewerUpdates: chkRevUpd.checked,
+          notifReviewerShared: chkRevShared.checked,
+          notifPostInteractions: chkPostInter.checked,
+          notifNewPosts: chkNewPosts.checked
+        };
+        localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+      }
+
+      var allInputs = [
+        selSchedView, selStartOfWeek, selReminder, 
+        selTaskView, chkShowCompleted, selGroupTask, selSortTask, selTaskReminder, chkOverdueReminder,
+        chkTaskRem, chkTaskUpd, chkClassRem, chkSchedUpd, chkRevUpd, chkRevShared, chkPostInter, chkNewPosts
+      ];
+      
+      allInputs.forEach(function(el) {
+        if (el) el.onchange = savePreferences;
+      });
+
+      loadPreferences();
+    })();
+  </script>
+</body>
+</html>

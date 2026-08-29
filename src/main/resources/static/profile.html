@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - My Profile</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    
+    .profile-view-section {
+      display: none !important;
+    }
+    .profile-view-section.active {
+      display: block !important;
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-clipboard-list brand-icon"></i>
+          <i class="fa-solid fa-leaf leaf-accent"></i>
+        </div>
+        <h2 class="logo-title">Task<span style="color: #2e7d32;">Trail</span></h2>
+        <p class="logo-tagline">Stay organized. Stay productive. Stay ahead.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/schedule.html" class="nav-item">
+          <i class="fa-regular fa-calendar"></i>
+          <span>Schedule</span>
+        </a>
+        <a href="/task-tracker.html" class="nav-item">
+          <i class="fa-regular fa-clock"></i>
+          <span>Task Tracker</span>
+        </a>
+        <a href="/reviewers.html" class="nav-item">
+          <i class="fa-solid fa-copy"></i>
+          <span>Reviewers</span>
+        </a>
+        <a href="/freedom-wall.html" class="nav-item">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Freedom Wall</span>
+        </a>
+
+        <hr class="nav-divider">
+
+        <a href="/profile.html" class="nav-item active">
+          <i class="fa-regular fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings.html" class="nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-footer-card">
+        <p>Stay organized</p>
+        <p>Stay productive</p>
+        <p class="card-line-green">Stay ahead</p>
+      </div>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+
+    
+    <section id="view-profile" class="profile-view-section active">
+      <header class="profile-header-view">
+        <h1 class="profile-main-title">My Profile</h1>
+        <p class="profile-main-subtitle">Manage your personal and academic information.</p>
+      </header>
+
+      <div class="profile-content-layout">
+        
+        <div class="profile-card profile-hero-card">
+          <div class="profile-hero-left">
+            <div class="profile-hero-avatar" id="heroAvatarContainer">
+              <i class="fa-solid fa-user" id="defaultAvatarIcon"></i>
+              <img id="heroAvatarImg" src="" alt="Avatar" style="display: none;">
+            </div>
+            <div class="profile-hero-meta">
+              <h2 class="profile-hero-name" id="displayHeroName">Student Name</h2>
+              <p class="profile-hero-program" id="displayHeroProgram">BS Information Technology</p>
+              <p class="profile-hero-id">Student ID: <span id="displayHeroStudentId">2026-00000</span></p>
+            </div>
+          </div>
+          <button type="button" class="btn-rect btn-outline-green" id="btnGoToEdit">
+            <i class="fa-solid fa-pen"></i>
+            <span>Edit Profile</span>
+          </button>
+        </div>
+
+        
+        <div class="profile-grid-two">
+          <div class="profile-card">
+            <div class="card-section-title">
+              <i class="fa-regular fa-user section-icon"></i>
+              <h3>Personal Information</h3>
+            </div>
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label"><i class="fa-regular fa-user"></i> Full Name</span>
+                <span class="info-value" id="displayFullName">Student Name</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-regular fa-envelope"></i> Email Address</span>
+                <span class="info-value" id="displayEmail">student@email.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="card-section-title">
+              <i class="fa-solid fa-graduation-cap section-icon"></i>
+              <h3>Academic Information</h3>
+            </div>
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-id-card"></i> Student ID</span>
+                <span class="info-value" id="displayAcademicId">2026-00000</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-book-open"></i> Program</span>
+                <span class="info-value" id="displayAcademicProgram">BS Information Technology</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-layer-group"></i> Year Level</span>
+                <span class="info-value" id="displayAcademicYear">1st Year</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="profile-card">
+          <div class="card-section-title">
+            <i class="fa-solid fa-gear section-icon-gray"></i>
+            <h3>Account</h3>
+          </div>
+          <div class="account-action-row" id="rowGoToChangePassword" style="cursor: pointer;">
+            <div class="action-row-left">
+              <div class="action-icon-box">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <div>
+                <h4 class="action-title">Change Password</h4>
+                <p class="action-subtitle">Update your account password</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right action-arrow"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="view-change-password" class="profile-view-section">
+      <div class="back-link-btn" id="btnBackToProfileFromPass" style="cursor: pointer; margin-bottom: 16px; display: inline-block;">
+        <i class="fa-solid fa-chevron-left"></i> Back to Profile
+      </div>
+
+      <header class="profile-header-view">
+        <h1 class="profile-main-title">Change Password</h1>
+        <p class="profile-main-subtitle">Update and secure your account password</p>
+      </header>
+
+      <div class="profile-card change-pass-card" style="max-width: 600px; margin-top: 10px;">
+        <div class="form-group">
+          <label>New Password</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="inputNewPassword" class="form-input" placeholder="Enter your new password">
+            <i class="fa-regular fa-eye-slash toggle-eye" data-target="inputNewPassword"></i>
+          </div>
+          <p class="password-rule-text">Password must be at least 8 characters long</p>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="inputConfirmPassword" class="form-input" placeholder="Confirm your new password">
+            <i class="fa-regular fa-eye-slash toggle-eye" data-target="inputConfirmPassword"></i>
+          </div>
+        </div>
+
+        <div class="form-actions-right">
+          <button type="button" class="btn-rect btn-outline-gray" id="btnCancelPassword">Cancel</button>
+          <button type="button" class="btn-rect btn-solid-green" id="btnUpdatePassword">Update Password</button>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="view-edit-profile" class="profile-view-section">
+      <div class="back-link-btn" id="btnBackToProfile" style="cursor: pointer; margin-bottom: 16px; display: inline-block;">
+        <i class="fa-solid fa-chevron-left"></i> Back to Profile
+      </div>
+
+      <header class="profile-header-view">
+        <h1 class="profile-main-title">Edit Profile</h1>
+        <p class="profile-main-subtitle">Update your personal and academic information</p>
+      </header>
+
+      <div class="profile-content-layout">
+        
+        <div class="profile-card profile-hero-card">
+          <div class="profile-hero-left">
+            <div class="profile-hero-avatar" id="editAvatarContainer">
+              <i class="fa-solid fa-user" id="editDefaultAvatarIcon"></i>
+              <img id="editAvatarPreview" src="" alt="Avatar Preview" style="display: none;">
+            </div>
+            <div>
+              <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 2px;">Profile Photo</h3>
+              <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">JPG or PNG • Max 2MB</p>
+              <input type="file" id="fileUploadInput" accept="image/png, image/jpeg" style="display: none;">
+              <button type="button" class="btn-rect btn-outline-green" id="btnTriggerUpload">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i> Change Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="profile-grid-two">
+          <div class="profile-card">
+            <div class="card-section-title">
+              <i class="fa-regular fa-user section-icon"></i>
+              <h3>Personal Information</h3>
+            </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="editFullName" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="editEmail" class="form-input">
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="card-section-title">
+              <i class="fa-solid fa-graduation-cap section-icon"></i>
+              <h3>Academic Information</h3>
+            </div>
+            <div class="form-group">
+              <label>Student ID</label>
+              <input type="text" id="editStudentId" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Program</label>
+              <input type="text" id="editProgram" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Year Level</label>
+              <input type="text" id="editYearLevel" class="form-input">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions-right">
+          <button type="button" class="btn-rect btn-outline-gray" id="btnCancelEdit">Cancel</button>
+          <button type="button" class="btn-rect btn-solid-green" id="btnSaveProfile">Save Changes</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function() {
+      
+      var user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!user || !user.isLoggedIn) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      var currentPhotoData = user.avatar || user.profilePicture || '';
+
+      
+      function refreshDisplay() {
+        user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        var name = user.fullName || user.name || 'Student Name';
+        var id = user.studentId || '2026-00000';
+        var email = user.email || 'student@email.com';
+        var prog = user.program || 'BS Information Technology';
+        var yr = user.yearLevel || '1st Year';
+        var pic = user.avatar || user.profilePicture || '';
+
+        document.getElementById('displayHeroName').textContent = name;
+        document.getElementById('displayHeroProgram').textContent = prog;
+        document.getElementById('displayHeroStudentId').textContent = id;
+
+        document.getElementById('displayFullName').textContent = name;
+        document.getElementById('displayEmail').textContent = email;
+        document.getElementById('displayAcademicId').textContent = id;
+        document.getElementById('displayAcademicProgram').textContent = prog;
+        document.getElementById('displayAcademicYear').textContent = yr;
+
+        var heroImg = document.getElementById('heroAvatarImg');
+        var heroIcon = document.getElementById('defaultAvatarIcon');
+        if (pic) {
+          heroImg.src = pic;
+          heroImg.style.display = 'block';
+          if (heroIcon) heroIcon.style.display = 'none';
+        } else {
+          heroImg.style.display = 'none';
+          if (heroIcon) heroIcon.style.display = 'block';
+        }
+      }
+
+      refreshDisplay();
+
+      
+      function setView(viewId) {
+        var v1 = document.getElementById('view-profile');
+        var v2 = document.getElementById('view-change-password');
+        var v3 = document.getElementById('view-edit-profile');
+
+        v1.classList.remove('active');
+        v2.classList.remove('active');
+        v3.classList.remove('active');
+
+        if (viewId === 'profile') v1.classList.add('active');
+        else if (viewId === 'password') v2.classList.add('active');
+        else if (viewId === 'edit') v3.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      
+      document.getElementById('btnGoToEdit').onclick = function(e) {
+        e.preventDefault();
+        user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        
+        document.getElementById('editFullName').value = user.fullName || user.name || '';
+        document.getElementById('editEmail').value = user.email || '';
+        document.getElementById('editStudentId').value = user.studentId || '';
+        document.getElementById('editProgram').value = user.program || '';
+        document.getElementById('editYearLevel').value = user.yearLevel || '';
+        
+        currentPhotoData = user.avatar || user.profilePicture || '';
+        var prev = document.getElementById('editAvatarPreview');
+        var icon = document.getElementById('editDefaultAvatarIcon');
+
+        if (currentPhotoData) {
+          prev.src = currentPhotoData;
+          prev.style.display = 'block';
+          if (icon) icon.style.display = 'none';
+        } else {
+          prev.style.display = 'none';
+          if (icon) icon.style.display = 'block';
+        }
+        setView('edit');
+      };
+
+      document.getElementById('btnBackToProfile').onclick = function() { setView('profile'); };
+      document.getElementById('btnCancelEdit').onclick = function() { setView('profile'); };
+
+      document.getElementById('rowGoToChangePassword').onclick = function() { setView('password'); };
+      document.getElementById('btnBackToProfileFromPass').onclick = function() { setView('profile'); };
+      document.getElementById('btnCancelPassword').onclick = function() { setView('profile'); };
+
+      
+      var fileIn = document.getElementById('fileUploadInput');
+      document.getElementById('btnTriggerUpload').onclick = function() { fileIn.click(); };
+
+      fileIn.onchange = function(e) {
+        var file = e.target.files[0];
+        if (file) {
+          var reader = new FileReader();
+          reader.onload = function(evt) {
+            var img = new Image();
+            img.onload = function() {
+              var cvs = document.createElement('canvas');
+              var ctx = cvs.getContext('2d');
+              var targetSize = 120;
+              cvs.width = targetSize;
+              cvs.height = targetSize;
+
+              var sX = 0, sY = 0, sW = img.width, sH = img.height;
+              if (img.width > img.height) {
+                sX = (img.width - img.height) / 2;
+                sW = img.height;
+              } else {
+                sY = (img.height - img.width) / 2;
+                sH = img.width;
+              }
+
+              ctx.drawImage(img, sX, sY, sW, sH, 0, 0, targetSize, targetSize);
+              currentPhotoData = cvs.toDataURL('image/jpeg', 0.6);
+
+              var prev = document.getElementById('editAvatarPreview');
+              var icon = document.getElementById('editDefaultAvatarIcon');
+              prev.src = currentPhotoData;
+              prev.style.display = 'block';
+              if (icon) icon.style.display = 'none';
+            };
+            img.src = evt.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+
+      
+      document.getElementById('btnSaveProfile').onclick = function(e) {
+        e.preventDefault();
+
+        var oldId = user.studentId;
+        var oldEmail = user.email;
+
+        var newName = document.getElementById('editFullName').value.trim();
+        var newId = document.getElementById('editStudentId').value.trim();
+        var newEmail = document.getElementById('editEmail').value.trim();
+        var newProg = document.getElementById('editProgram').value.trim();
+        var newYr = document.getElementById('editYearLevel').value.trim();
+
+        if (!newName || !newId) {
+          alert('Full Name and Student ID are required.');
+          return;
+        }
+
+        user.fullName = newName;
+        user.name = newName;
+        user.studentId = newId;
+        user.email = newEmail;
+        user.program = newProg;
+        user.yearLevel = newYr;
+        user.avatar = currentPhotoData;
+        user.profilePicture = currentPhotoData;
+        user.isLoggedIn = true;
+
+        try {
+          localStorage.setItem('currentUser', JSON.stringify(user));
+
+          var allUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+          var found = false;
+          for (var i = 0; i < allUsers.length; i++) {
+            if (allUsers[i].studentId === oldId || allUsers[i].email === oldEmail) {
+              allUsers[i] = Object.assign({}, allUsers[i], user);
+              found = true;
+              break;
+            }
+          }
+          if (!found) {
+            allUsers.push(user);
+          }
+          localStorage.setItem('registeredUsers', JSON.stringify(allUsers));
+
+          if (oldId && oldId !== newId) {
+            var oldSched = localStorage.getItem('user_schedules_' + oldId);
+            if (oldSched) {
+              localStorage.setItem('user_schedules_' + newId, oldSched);
+              localStorage.removeItem('user_schedules_' + oldId);
+            }
+          }
+
+          alert('Profile updated successfully!');
+          refreshDisplay();
+          setView('profile');
+        } catch (err) {
+          console.error(err);
+          alert('Failed to save data. The image might still be too large.');
+        }
+      };
+
+      
+      document.getElementById('btnUpdatePassword').onclick = function(e) {
+        e.preventDefault();
+        var p1 = document.getElementById('inputNewPassword').value;
+        var p2 = document.getElementById('inputConfirmPassword').value;
+
+        if (!p1 || p1.length < 8) {
+          alert('Password must be at least 8 characters long.');
+          return;
+        }
+        if (p1 !== p2) {
+          alert('Passwords do not match.');
+          return;
+        }
+
+        user.password = p1;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+
+        var allUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        for (var i = 0; i < allUsers.length; i++) {
+          if (allUsers[i].studentId === user.studentId) {
+            allUsers[i].password = p1;
+            break;
+          }
+        }
+        localStorage.setItem('registeredUsers', JSON.stringify(allUsers));
+
+        alert('Password updated successfully!');
+        document.getElementById('inputNewPassword').value = '';
+        document.getElementById('inputConfirmPassword').value = '';
+        setView('profile');
+      };
+
+      
+      var eyes = document.querySelectorAll('.toggle-eye');
+      for (var i = 0; i < eyes.length; i++) {
+        eyes[i].onclick = function() {
+          var targetId = this.getAttribute('data-target');
+          var target = document.getElementById(targetId);
+          if (target) {
+            target.type = (target.type === 'password') ? 'text' : 'password';
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+          }
+        };
+      }
+    })();
+  </script>
+</body>
+</html>

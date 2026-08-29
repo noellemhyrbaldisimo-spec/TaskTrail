@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - Sign In</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page-body">
+
+  <div class="auth-wrapper">
+    
+    <div class="branding-section">
+      <div class="brand-logo-circle">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-clipboard-list brand-icon"></i>
+          <i class="fa-solid fa-leaf leaf-accent"></i>
+        </div>
+      </div>
+      <h1 class="brand-title">Task<span>Trail</span></h1>
+      <p class="brand-subtitle">Stay organized. Stay productive. Stay ahead.</p>
+    </div>
+
+    
+    <div class="auth-card">
+      <p class="greeting-text">WELCOME!</p>
+      <h2 class="auth-title">Sign In</h2>
+      <p class="auth-subtitle">Enter your student credentials to access your portal</p>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="input-group">
+          <label for="studentId">Student ID</label>
+          <div class="input-field">
+            <i class="fa-regular fa-id-badge input-icon"></i>
+            <input 
+              type="text" 
+              id="studentId" 
+              name="studentId" 
+              placeholder="e.g. 06-2526-006833" 
+              autocomplete="username" 
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-field">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="Enter your password" 
+              autocomplete="current-password" 
+              required
+            >
+            <i class="fa-regular fa-eye toggle-password" id="togglePassword" style="cursor: pointer;"></i>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me" style="cursor: pointer;">
+            <input type="checkbox" id="rememberMe">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnSubmitLogin">Sign In</button>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <a href="/createacc.html" style="text-decoration: none; display: block;">
+          <button type="button" class="btn-secondary">Create New Account</button>
+        </a>
+      </form>
+
+      <div class="card-footer">
+        <p>By signing in, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      
+      var togglePass = document.getElementById('togglePassword');
+      var passInput = document.getElementById('password');
+      if (togglePass && passInput) {
+        togglePass.onclick = function() {
+          var isPass = passInput.type === 'password';
+          passInput.type = isPass ? 'text' : 'password';
+          this.classList.toggle('fa-eye');
+          this.classList.toggle('fa-eye-slash');
+        };
+      }
+
+      
+      var savedId = localStorage.getItem('tasktrail_saved_id');
+      var rememberBox = document.getElementById('rememberMe');
+      if (savedId && document.getElementById('studentId')) {
+        document.getElementById('studentId').value = savedId;
+        if (rememberBox) rememberBox.checked = true;
+      }
+
+      
+      var form = document.getElementById('loginForm');
+      form.onsubmit = function(e) {
+        e.preventDefault(); 
+
+        var inputId = document.getElementById('studentId').value.trim();
+        var inputPass = document.getElementById('password').value;
+        var isRemember = rememberBox ? rememberBox.checked : false;
+
+        
+        var usersList = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+
+        
+        var matchedUser = null;
+        for (var i = 0; i < usersList.length; i++) {
+          if (usersList[i].studentId && usersList[i].studentId.toLowerCase() === inputId.toLowerCase()) {
+            matchedUser = usersList[i];
+            break;
+          }
+        }
+
+        
+        if (!matchedUser) {
+          alert('Invalid Student ID. Please create an account first.');
+          return false;
+        }
+
+        
+        if (matchedUser.password !== inputPass) {
+          alert('Incorrect password. Please try again.');
+          document.getElementById('password').value = '';
+          document.getElementById('password').focus();
+          return false;
+        }
+
+        
+        var sessionUser = Object.assign({}, matchedUser, { isLoggedIn: true });
+        localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+
+        if (isRemember) {
+          localStorage.setItem('tasktrail_remember_me', 'true');
+          localStorage.setItem('tasktrail_saved_id', matchedUser.studentId);
+        } else {
+          localStorage.removeItem('tasktrail_remember_me');
+          localStorage.removeItem('tasktrail_saved_id');
+        }
+
+        
+        window.location.href = '/dashboard.html';
+        return false;
+      };
+    })();
+  </script>
+</body>
+</html>

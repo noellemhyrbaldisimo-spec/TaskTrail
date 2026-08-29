@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - Schedule</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-clipboard-list brand-icon"></i>
+          <i class="fa-solid fa-leaf leaf-accent"></i>
+        </div>
+        <h2 class="logo-title">Task<span style="color: #2e7d32;">Trail</span></h2>
+        <p class="logo-tagline">Stay organized. Stay productive. Stay ahead.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/schedule.html" class="nav-item active">
+          <i class="fa-regular fa-calendar"></i>
+          <span>Schedule</span>
+        </a>
+        <a href="/task-tracker.html" class="nav-item">
+          <i class="fa-regular fa-clock"></i>
+          <span>Task Tracker</span>
+        </a>
+        <a href="/reviewers.html" class="nav-item">
+          <i class="fa-solid fa-copy"></i>
+          <span>Reviewers</span>
+        </a>
+        <a href="/freedom-wall.html" class="nav-item">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Freedom Wall</span>
+        </a>
+
+        <hr class="nav-divider">
+
+        <a href="/profile.html" class="nav-item">
+          <i class="fa-regular fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings.html" class="nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-footer-card">
+        <p>Stay organized</p>
+        <p>Stay productive</p>
+        <p class="card-line-green">Stay ahead</p>
+      </div>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+    
+    
+    <header class="dashboard-top-bar" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 24px;">
+      <div>
+        <h1 class="profile-main-title">Schedule</h1>
+        <p class="profile-main-subtitle">Manage your classes and academic schedule.</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <button type="button" class="btn-rect btn-solid-green" id="btnOpenCreateSchedule">
+          <i class="fa-solid fa-plus"></i> Add Schedule
+        </button>
+      </div>
+    </header>
+
+    
+    <section class="pref-page-container" style="margin-top: 0;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a;">Summary</h2>
+        <button type="button" class="btn-pill-back" id="btnOpenEditManager">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Schedule
+        </button>
+      </div>
+
+      <div id="scheduleSummaryListBox"></div>
+    </section>
+
+  </main>
+
+  
+  <div class="modal-overlay" id="scheduleModalForm">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalFormTitle">Create New Schedule</h2>
+        <i class="fa-solid fa-xmark modal-close-icon" id="btnCloseScheduleModal"></i>
+      </div>
+
+      <form id="formScheduleAction">
+        <input type="hidden" id="schedEditId">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Subject</label>
+            <input type="text" id="inputSchedSubject" class="form-input" placeholder="Enter subject" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Room</label>
+            <input type="text" id="inputSchedRoom" class="form-input" placeholder="e.g. DH Room 204" required>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Day</label>
+            <input type="text" id="inputSchedDay" class="form-input" placeholder="Enter day (e.g. Friday)" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Start Time</label>
+            <input type="text" id="inputSchedStartTime" class="form-input" placeholder="Enter time (e.g. 9:00 AM)" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>End Time</label>
+          <input type="text" id="inputSchedEndTime" class="form-input" placeholder="Enter time (e.g. 11:00 AM)" required>
+        </div>
+
+        
+        <div class="color-picker-group">
+          <label class="color-picker-label">Color</label>
+          <div class="color-options-row" id="colorPickerContainer">
+            <button type="button" class="color-circle-btn col-opt-blue selected" data-color="#93c5fd" data-bg="#dbeafe" data-text="#1e40af"></button>
+            <button type="button" class="color-circle-btn col-opt-green" data-color="#4ade80" data-bg="#dcfce7" data-text="#166534"></button>
+            <button type="button" class="color-circle-btn col-opt-yellow" data-color="#fef08a" data-bg="#fef9c3" data-text="#854d0e"></button>
+            <button type="button" class="color-circle-btn col-opt-gray" data-color="#cbd5e1" data-bg="#f1f5f9" data-text="#334155"></button>
+            <button type="button" class="color-circle-btn col-opt-red" data-color="#f87171" data-bg="#fee2e2" data-text="#991b1b"></button>
+            <button type="button" class="color-circle-btn col-opt-purple" data-color="#d8b4fe" data-bg="#f3e8ff" data-text="#6b21a8"></button>
+            <button type="button" class="color-circle-btn col-opt-pink" data-color="#fbcfe8" data-bg="#fce7f3" data-text="#9d174d"></button>
+          </div>
+        </div>
+
+        <div class="form-actions-right">
+          <button type="button" class="btn-rect btn-outline-gray" id="btnCancelScheduleForm">Cancel</button>
+          <button type="submit" class="btn-rect btn-solid-green">Save Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="editManagerModal">
+    <div class="edit-sched-table-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Edit Schedules</h2>
+        <i class="fa-solid fa-xmark modal-close-icon" id="btnCloseEditManager"></i>
+      </div>
+      <div id="editManagerItemsList"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      
+      var currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!currentUser || !currentUser.isLoggedIn) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      var userKey = currentUser.studentId || 'default';
+      var SCHED_KEY = 'user_schedules_' + userKey;
+      var userSchedules = JSON.parse(localStorage.getItem(SCHED_KEY) || '[]');
+
+      
+      var selectedColor = {
+        dot: '#93c5fd',
+        bg: '#dbeafe',
+        text: '#1e40af'
+      };
+
+      
+      var colorBtns = document.querySelectorAll('.color-circle-btn');
+      colorBtns.forEach(function(btn) {
+        btn.onclick = function() {
+          colorBtns.forEach(function(b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          selectedColor = {
+            dot: btn.getAttribute('data-color'),
+            bg: btn.getAttribute('data-bg'),
+            text: btn.getAttribute('data-text')
+          };
+        };
+      });
+
+      function setSelectedColorInPicker(dotHex) {
+        colorBtns.forEach(function(btn) {
+          if (btn.getAttribute('data-color') === dotHex) {
+            btn.click();
+          }
+        });
+      }
+
+      
+      var summaryBox = document.getElementById('scheduleSummaryListBox');
+
+      function renderScheduleSummary() {
+        if (userSchedules.length === 0) {
+          summaryBox.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 50px 0; font-size: 14px;">No schedules added yet. Click "+ Add Schedule" to start.</div>';
+          return;
+        }
+
+        summaryBox.innerHTML = userSchedules.map(function(item) {
+          var dotColor = item.colorDot || '#93c5fd';
+          var pillBg = item.colorBg || '#dbeafe';
+          var pillTxt = item.colorText || '#1e40af';
+
+          return `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f1f5f9;">
+              <div style="display: flex; align-items: center; gap: 14px; width: 35%;">
+                <div style="width: 14px; height: 14px; border-radius: 50%; background-color: ${dotColor}; flex-shrink: 0;"></div>
+                <span style="font-size: 15px; font-weight: 800; color: #0f172a;">${item.subject || item.title}</span>
+              </div>
+              <div style="width: 25%; font-size: 14px; color: #64748b; font-weight: 500;">${item.room || 'Room TBA'}</div>
+              <div style="width: 20%; font-size: 14px; color: #64748b; font-weight: 500;">${item.day || 'Daily'}</div>
+              <div style="padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 800; background-color: ${pillBg}; color: ${pillTxt}; text-align: center;">
+                ${item.startTime || 'Time TBA'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      
+      var formModal = document.getElementById('scheduleModalForm');
+      var editMgrModal = document.getElementById('editManagerModal');
+
+      document.getElementById('btnOpenCreateSchedule').onclick = function() {
+        document.getElementById('modalFormTitle').textContent = 'Create New Schedule';
+        document.getElementById('schedEditId').value = '';
+        document.getElementById('formScheduleAction').reset();
+        setSelectedColorInPicker('#93c5fd');
+        formModal.classList.add('active');
+      };
+
+      document.getElementById('btnCloseScheduleModal').onclick = function() { formModal.classList.remove('active'); };
+      document.getElementById('btnCancelScheduleForm').onclick = function() { formModal.classList.remove('active'); };
+
+      document.getElementById('btnOpenEditManager').onclick = function() {
+        renderEditManagerList();
+        editMgrModal.classList.add('active');
+      };
+
+      document.getElementById('btnCloseEditManager').onclick = function() { editMgrModal.classList.remove('active'); };
+
+      
+      function renderEditManagerList() {
+        var box = document.getElementById('editManagerItemsList');
+        if (userSchedules.length === 0) {
+          box.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:30px;">No schedules to edit.</div>';
+          return;
+        }
+
+        box.innerHTML = userSchedules.map(function(item, idx) {
+          var dotColor = item.colorDot || '#93c5fd';
+          return `
+            <div class="edit-sched-item-row">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background-color: ${dotColor};"></div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 700; color: #0f172a;">${item.subject || item.title}</div>
+                  <div style="font-size: 12px; color: #94a3b8;">${item.day} • ${item.startTime} • ${item.room}</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <button type="button" class="btn-edit-action-icon" onclick="window.editScheduleItem(${idx})">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" class="btn-delete-action-icon" onclick="window.deleteScheduleItem(${idx})">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      
+      window.editScheduleItem = function(index) {
+        var item = userSchedules[index];
+        if (!item) return;
+
+        document.getElementById('modalFormTitle').textContent = 'Edit Schedule';
+        document.getElementById('schedEditId').value = index;
+        document.getElementById('inputSchedSubject').value = item.subject || item.title || '';
+        document.getElementById('inputSchedRoom').value = item.room || '';
+        document.getElementById('inputSchedDay').value = item.day || '';
+        document.getElementById('inputSchedStartTime').value = item.startTime || item.time || '';
+        document.getElementById('inputSchedEndTime').value = item.endTime || '';
+
+        setSelectedColorInPicker(item.colorDot || '#93c5fd');
+
+        editMgrModal.classList.remove('active');
+        formModal.classList.add('active');
+      };
+
+      window.deleteScheduleItem = function(index) {
+        if (confirm('Are you sure you want to delete this schedule?')) {
+          userSchedules.splice(index, 1);
+          localStorage.setItem(SCHED_KEY, JSON.stringify(userSchedules));
+          renderScheduleSummary();
+          renderEditManagerList();
+        }
+      };
+
+      
+      document.getElementById('formScheduleAction').onsubmit = function(e) {
+        e.preventDefault();
+
+        var editIdx = document.getElementById('schedEditId').value;
+        var subject = document.getElementById('inputSchedSubject').value.trim();
+        var room = document.getElementById('inputSchedRoom').value.trim();
+        var day = document.getElementById('inputSchedDay').value.trim();
+        var startTime = document.getElementById('inputSchedStartTime').value.trim();
+        var endTime = document.getElementById('inputSchedEndTime').value.trim();
+
+        var schedulePayload = {
+          id: 'sched_' + Date.now(),
+          subject: subject,
+          title: subject,
+          room: room,
+          day: day,
+          startTime: startTime,
+          endTime: endTime,
+          colorDot: selectedColor.dot,
+          colorBg: selectedColor.bg,
+          colorText: selectedColor.text
+        };
+
+        if (editIdx !== '') {
+          userSchedules[parseInt(editIdx, 10)] = schedulePayload;
+        } else {
+          userSchedules.push(schedulePayload);
+        }
+
+        localStorage.setItem(SCHED_KEY, JSON.stringify(userSchedules));
+        formModal.classList.remove('active');
+        renderScheduleSummary();
+      };
+
+      
+      renderScheduleSummary();
+    })();
+  </script>
+</body>
+</html>

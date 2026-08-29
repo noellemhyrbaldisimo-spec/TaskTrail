@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskTrail - Create Account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="createacc-center-body">
+
+  <div class="createacc-center-wrapper">
+    <div class="createacc-single-card">
+      
+
+      <h1 class="createacc-title">Create Account</h1>
+      <p class="createacc-subtitle">Join TaskTrail and start organizing your academic journey</p>
+
+      
+      <div class="avatar-wrapper">
+        <div class="avatar-container" id="avatarContainer">
+          <div class="avatar-circle" id="avatarCircle">
+            <i class="fa-solid fa-user avatar-default-icon" id="defaultAvatarIcon"></i>
+            <img id="avatarPreview" src="" alt="Profile Preview" style="display: none;">
+          </div>
+          <div class="camera-badge">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+        </div>
+        
+        <input type="file" id="avatarFileInput" accept="image/png, image/jpeg" style="display: none;">
+      </div>
+
+      <form id="createAccForm" autocomplete="off">
+        <div class="form-grid">
+          
+          <div class="input-group">
+            <label for="fullName">Full Name</label>
+            <div class="input-field">
+              <i class="fa-regular fa-user input-icon"></i>
+              <input type="text" id="fullName" placeholder="e.g. Shekaina Dela Cruz" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="studentId">Student ID</label>
+            <div class="input-field">
+              <i class="fa-regular fa-id-badge input-icon"></i>
+              <input type="text" id="studentId" placeholder="e.g. 06-2526-006833" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <div class="input-field">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="email" placeholder="e.g. student@school.edu" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="program">Program / Degree</label>
+            <div class="input-field">
+              <i class="fa-solid fa-graduation-cap input-icon"></i>
+              <input type="text" id="program" placeholder="e.g. BS Information Technology" required>
+            </div>
+          </div>
+
+          <div class="input-group full-width">
+            <label for="yearLevel">Year Level</label>
+            <div class="input-field">
+              <i class="fa-solid fa-layer-group input-icon"></i>
+              <input type="text" id="yearLevel" placeholder="e.g. 2nd Year" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-field">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="password" placeholder="At least 8 characters" required>
+              <i class="fa-regular fa-eye-slash toggle-password" id="togglePassword" style="cursor: pointer;"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-field">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+              <i class="fa-regular fa-eye-slash toggle-password" id="toggleConfirmPassword" style="cursor: pointer;"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="agreeTerms" required style="cursor: pointer;">
+          <label for="agreeTerms" style="cursor: pointer;">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-create-submit">Create Account</button>
+      </form>
+
+      <div class="createacc-footer">
+        <p>Already have an account? <a href="/login.html">Sign In</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var photoBase64Data = '';
+
+      var avatarContainer = document.getElementById('avatarContainer');
+      var fileInput = document.getElementById('avatarFileInput');
+      var avatarPreview = document.getElementById('avatarPreview');
+      var defaultIcon = document.getElementById('defaultAvatarIcon');
+
+      avatarContainer.onclick = function() {
+        fileInput.click();
+      };
+
+      fileInput.onchange = function(e) {
+        var file = e.target.files[0];
+        if (file) {
+          var reader = new FileReader();
+          reader.onload = function(event) {
+            var img = new Image();
+            img.onload = function() {
+              var canvas = document.createElement('canvas');
+              var ctx = canvas.getContext('2d');
+              var targetSize = 140;
+
+              canvas.width = targetSize;
+              canvas.height = targetSize;
+
+              var sX = 0, sY = 0, sW = img.width, sH = img.height;
+              if (img.width > img.height) {
+                sX = (img.width - img.height) / 2;
+                sW = img.height;
+              } else {
+                sY = (img.height - img.width) / 2;
+                sH = img.width;
+              }
+
+              ctx.drawImage(img, sX, sY, sW, sH, 0, 0, targetSize, targetSize);
+              photoBase64Data = canvas.toDataURL('image/jpeg', 0.65);
+
+              avatarPreview.src = photoBase64Data;
+              avatarPreview.style.display = 'block';
+              if (defaultIcon) defaultIcon.style.display = 'none';
+            };
+            img.src = event.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+
+      function setupEyeToggle(toggleId, inputId) {
+        var toggle = document.getElementById(toggleId);
+        var input = document.getElementById(inputId);
+        if (toggle && input) {
+          toggle.onclick = function() {
+            var isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+          };
+        }
+      }
+      setupEyeToggle('togglePassword', 'password');
+      setupEyeToggle('toggleConfirmPassword', 'confirmPassword');
+
+      document.getElementById('createAccForm').onsubmit = function(e) {
+        e.preventDefault();
+
+        var fullName = document.getElementById('fullName').value.trim();
+        var studentId = document.getElementById('studentId').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var program = document.getElementById('program').value.trim();
+        var yearLevel = document.getElementById('yearLevel').value.trim();
+        var pass = document.getElementById('password').value;
+        var confirmPass = document.getElementById('confirmPassword').value;
+
+        if (pass.length < 8) {
+          alert('Password must be at least 8 characters long.');
+          return;
+        }
+
+        if (pass !== confirmPass) {
+          alert('Passwords do not match. Please re-enter.');
+          return;
+        }
+
+        var registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+
+        var existingUser = registeredUsers.find(function(u) {
+          return (u.studentId && u.studentId.toLowerCase() === studentId.toLowerCase()) ||
+                 (u.email && u.email.toLowerCase() === email.toLowerCase());
+        });
+
+        if (existingUser) {
+          alert('An account with this Student ID or Email already exists.');
+          return;
+        }
+
+        var newUser = {
+          fullName: fullName,
+          name: fullName,
+          studentId: studentId,
+          email: email,
+          program: program,
+          yearLevel: yearLevel,
+          password: pass,
+          avatar: photoBase64Data,
+          profilePicture: photoBase64Data,
+          isLoggedIn: false
+        };
+
+        try {
+          registeredUsers.push(newUser);
+          localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+
+          
+          localStorage.setItem('tasktrail_saved_id', studentId);
+
+          alert('Account created successfully! Please sign in with your credentials.');
+          window.location.href = '/login.html';
+        } catch (err) {
+          console.error(err);
+          alert('Failed to save account. Storage might be full.');
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
